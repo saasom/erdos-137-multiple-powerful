@@ -68,8 +68,17 @@ sources:
     location: "2026 preprint, Theorem 1.1"
     relationship: background
     note: "Gives a sharper eventual minimum under abc. We prove divergence without that hypothesis."
+  - title: "Erdős 137 — Lean proof of the multiple_powerful_factors variant via abc"
+    authors: ["Steven Kearney"]
+    type: web discussion
+    id: "https://github.com/google-deepmind/formal-conjectures/issues/10401"
+    relationship: independently-proves
+    note: "An earlier report of the same result, found during publication checks after our proof was built."
 
 related_formalizations:
+  - id: "https://github.com/steven-khimba/open-math-agents/tree/31763a74fd88d05785bd99e615c20c8ce527e2ba/research/Erdos137"
+    relationship: independent
+    note: "Kearney credits Left to Solve and OpenAI. Our proof uses a different block size and binomial argument. We do not import this project."
   - id: "https://github.com/saasom/effective-granville-ridout-roth/tree/c9639a711c8d4546fa6b61c793086f47a74edbe7"
     relationship: builds-on
     note: "EffectiveGranville.effective_granville_additive supplies the block estimate. It uses vendored OAI modules transitively."

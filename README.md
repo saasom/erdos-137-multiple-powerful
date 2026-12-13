@@ -74,6 +74,13 @@ and $\log x\le2\log n$. These estimates use no prime number theorem.
 
 ## Context and scope
 
+[Steven Kearney reported another Lean proof of this same variant](https://github.com/google-deepmind/formal-conjectures/issues/10401)
+before this release. His [project and credits](https://github.com/steven-khimba/open-math-agents/tree/31763a74fd88d05785bd99e615c20c8ce527e2ba/research/Erdos137)
+describe an approach using OpenAI's abc obstruction and Left to Solve's
+three-term and polynomial-height arguments. The proof here uses disjoint
+12-term blocks and binomial cancellation. The projects share the problem
+statement and rely on OpenAI mathematics through different dependencies.
+
 [Shorey and Tijdeman](https://doi.org/10.1007/978-3-319-28203-9_27) survey
 the arithmetic of blocks. See also the [discussion by Will Sawin and Scott Hughes](https://www.erdosproblems.com/forum/thread/137)
 and [Hughes's Lean reductions](https://github.com/scottdhughes/erdos137/tree/3027d9add77a1f2b203977501987c7def955475d)
