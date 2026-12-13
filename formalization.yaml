@@ -1,0 +1,112 @@
+version: v0.4
+result_origin: source-based
+
+project:
+  name: "Primes of multiplicity one in long consecutive products (Erdős 137, uniform variant)"
+  description: >-
+    For every natural k, all sufficiently long products (m+1)⋯(m+n)
+    have at least k distinct prime divisors of exponent one, uniformly
+    over positive m. When (m+n)² ≥ n³, an effective Granville bound on
+    disjoint blocks of length 12 competes with an upper bound from
+    counting multiples. In the complementary range a binomial coefficient
+    and Chebyshev estimates supply the requisite primes. The proof has
+    no abc hypothesis. Whether any product of three or more consecutive
+    positive integers can be powerful remains open.
+  authors: ["Sigurd Høystad"]
+  responsible_maintainers: ["Sigurd Høystad"]
+  license: Apache-2.0
+
+sources:
+  - title: "Miscellaneous problems in number theory"
+    authors: ["Paul Erdős"]
+    type: paper
+    id: "https://users.renyi.hu/~p_erdos/1982-08.pdf#page=3"
+    location: "Congressus Numerantium 34 (1982), 25–45, p. 27, equations (5) and (6)"
+    relationship: formalizes
+    note: "The paper poses the uniform exponent-one conjecture. The proof is supplied here."
+  - title: "Erdős Problems, problem 137"
+    type: web discussion
+    id: "https://www.erdosproblems.com/137"
+    relationship: background
+    note: "The long-product variant appears in the remarks after the main question."
+  - title: "Consecutive integers"
+    authors: ["Paul Erdős"]
+    type: paper
+    id: "https://users.renyi.hu/~p_erdos/1975-07.pdf"
+    location: "pp. 3–4, discussion of a prime of exponent one"
+    relationship: background
+  - title: "The product of consecutive integers is never a power"
+    authors: ["Paul Erdős", "John L. Selfridge"]
+    type: paper
+    id: "https://users.renyi.hu/~p_erdos/1975-46.pdf"
+    location: "Illinois Journal of Mathematics 19 (1975), 292–301, Theorem 1"
+    relationship: background
+    note: "Excludes perfect powers. Powerful numbers need not be perfect powers."
+  - title: "ABC Allows Us to Count Squarefrees"
+    authors: ["Andrew Granville"]
+    type: paper
+    id: "https://dms.umontreal.ca/~andrew/PDF/polysq3.pdf"
+    location: "International Mathematics Research Notices 1998, no. 19, 991–1009"
+    relationship: background
+    note: "Classical abc-conditional context. The effective inequality used here comes from the Lean dependency."
+  - title: "Arithmetic Properties of Blocks of Consecutive Integers"
+    authors: ["Tarlok N. Shorey", "Rob Tijdeman"]
+    type: paper
+    id: "https://doi.org/10.1007/978-3-319-28203-9_27"
+    location: "From Arithmetic to Zeta-Functions (2016), 455–471"
+    relationship: background
+    note: "Survey of prime factors and power-free parts of blocks."
+  - title: "Erdős Problems, problem 137 discussion"
+    type: web discussion
+    id: "https://www.erdosproblems.com/forum/thread/137"
+    relationship: background
+    note: "See the block argument of Will Sawin and Scott Hughes's correction of the overlap estimate."
+  - title: "Ramanujan primes and primes of exponent one in products of consecutive integers"
+    authors: ["Sunay Venkat"]
+    type: paper
+    id: "https://zenodo.org/records/24346871"
+    location: "2026 preprint, Theorem 1.1"
+    relationship: background
+    note: "Gives a sharper eventual minimum under abc. We prove divergence without that hypothesis."
+
+related_formalizations:
+  - id: "https://github.com/saasom/effective-granville-ridout-roth/tree/c9639a711c8d4546fa6b61c793086f47a74edbe7"
+    relationship: builds-on
+    note: "EffectiveGranville.effective_granville_additive supplies the block estimate. It uses vendored OAI modules transitively."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/eef6dee9d889a551dba1d506a43599ff56dd5291/FormalConjectures/ErdosProblems/137.lean#L60-L64"
+    relationship: adapts
+    note: "Exact statement of the uniform variant, with a new proof here. The companion definitions and limit also follow Full.lean and 368.lean at this revision."
+  - id: "https://github.com/scottdhughes/erdos137/tree/3027d9add77a1f2b203977501987c7def955475d"
+    relationship: other
+    note: "Related Lean reductions for powerful products with explicit radical hypotheses. No code is imported."
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N25", "11N32"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Gemini Neon", "GPT 6.3 Astra"]
+      framework: "ChatGPT and OpenAI Codex"
+      tool_setup: "Lean 4.35.0, Mathlib, Lake Comparator, Lean kernel, con-ron"
+  notes: >-
+    Under Sigurd Høystad's direction AI agents contributed to mathematical
+    exploration, Lean proof development, documentation and verification.
+
+status:
+  scope: >-
+    Only the uniform theorem is compared. The isolated challenge uses one
+    private specification axiom. The proof and the two library corollaries
+    use only the three standard axioms. Priority is unknown.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Erdos137.erdos_137.variants.multiple_powerful_factors"
+      file: "Erdos137Multiple/Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+review:
+  status: agent-reviewed
+  notes: "Agent checks covered statement alignment, the proof account, dependency axioms and local kernel replay. No claim of peer review."

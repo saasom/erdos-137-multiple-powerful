@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Erdos137Multiple.Challenge",
+  "solution_module": "Erdos137Multiple.Solution",
+  "theorem_names": [
+    "Erdos137.erdos_137.variants.multiple_powerful_factors"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
